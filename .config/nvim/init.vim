@@ -41,8 +41,11 @@ Plug 'joereynolds/sqhell.vim'
 Plug 'lilydjwg/colorizer' "colors hex values
 Plug 'luochen1990/rainbow'
 Plug 'mattn/emmet-vim' "emmet
+Plug 'neovim/nvim-lspconfig'
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 Plug 'prettier/vim-prettier', { 'do': 'yarn install' }
+"Plug 'psliwka/vim-smoothie'
+Plug 'rescript-lang/vim-rescript'
 Plug 'sbdchd/neoformat'
 Plug 'scrooloose/nerdcommenter'
 Plug 'scrooloose/nerdtree'
@@ -63,7 +66,21 @@ if !exists("g:syntax_on")
   syntax enable
 endif
 
+augroup filetypedetect
+  au! BufRead,BufNewFile *.res setfiletype rescript
+augroup END
+
 filetype plugin indent on
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"lspconfig
+
+lua require("roc")
+
+lua << EOF
+-- local lspconfig = require('lspconfig')
+-- lspconfig.rescriptls.setup{}
+EOF
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Let
@@ -84,7 +101,7 @@ let g:SuperTabDefaultCompletionType = '<c-n>'
 "let g:airline_powerline_fonts = 1
 
 let g:ale_python_flake8_options = '--config ~/.config/nvim/plugin/flake8.cfg'
-let g:ale_linters = { 'javascript': ['eslint'], 'python': ['flake8'], 'typescript': ['eslint', 'tsserver', 'typecheck'], 'haskell': ['cabal_ghc', 'cspell', 'ghc_mod', 'hdevtools', 'hie', 'hlint', 'hls', 'stack_build', 'stack_ghc'] }
+let g:ale_linters = { 'javascript': ['eslint'], 'python': ['flake8'], 'typescript': ['deno'], 'haskell': ['cabal_ghc', 'cspell', 'ghc_mod', 'hdevtools', 'hie', 'hlint', 'hls', 'stack_build', 'stack_ghc'] }
 "'ghc', removed linter b/c it was freaking about about not finding imports
 let g:ale_lint_on_save = 1
 let g:ale_lint_on_text_changed = 'never'
@@ -99,6 +116,7 @@ let g:python3_host_prog='/usr/local/bin/python3'
 "let g:ycm_server_python_interpreter = '/usr/local/var/pyenv/versions/2.7/bin/python'
 let g:seoul256_background = 235
 "let g:user_emmet_leader_key='<C-M>'
+let g:user_emmet_settings = { 'javascript': { 'extends': 'html', } }
 
 nmap <silent> t<C-f> :TestFile<CR>
 "let test#strategy = "vimterminal"
@@ -155,6 +173,7 @@ set list
 
 "autocmd FileType javascript setlocal tabstop=2 shiftwidth=2
 autocmd FileType python setlocal tabstop=4 shiftwidth=4
+"autocmd BufNewFile,BufRead *.jsx set filetype=javascriptreact
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Colors
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -183,9 +202,9 @@ call matchadd('i', '_.\{-}_')
 
 " NERDTree
 map <silent> <LocalLeader>t :NERDTreeToggle<CR>
+map <silent> <LocalLeader>f :NERDTreeFind<CR>
 map <silent> <LocalLeader>nt :NERDTreeToggle<CR>
 map <silent> <LocalLeader>nr :NERDTree<CR>
-map <silent> <LocalLeader>nf :NERDTreeFind<CR>
 
 nmap <silent> <RIGHT> :cnext<CR>
 nmap <silent> <LEFT> :cprev<CR>
@@ -225,7 +244,8 @@ nmap <leader>s :set spell!<CR>
 noremap <C-b> :Autoformat<CR>
 
 " start markdown preview
-nmap <leader>p :LivedownToggle<CR>
+" nmap <leader>p :LivedownToggle<CR>
+nmap <leader>p :LivedownPreview<CR>
 
 "ab ip import ipdb; ipdb.set_trace()
 "ab pu import pudb; pu.db
@@ -246,6 +266,19 @@ nmap <leader>e :call TabToggle()<CR>
 imap <C-c> <CR><Esc>O
 
 "highlight Normal ctermfg=white ctermbg=black
+
+" SQHell config
+let g:sqh_provider = 'psql'
+
+let g:sqh_connections = {
+    \ 'default': {
+    \   'user': 'postgres',
+    \   'port': '5432',
+    \   'password': '',
+    \   'host': 'localhost',
+    \   'database': 'adi_dev'
+    \},
+\}
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Notes

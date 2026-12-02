@@ -2,7 +2,8 @@
 export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:/usr/local/sbin:$PATH
 export PATH="$(yarn global bin):$PATH"
 export PATH=$PATH:/Users/jakew/Library/Python/3.11/bin
-export PATH=$PATH:/Users/jakew/Documents/work/roc/roc_nightly-macos_x86_64-2025-02-04-59ff9bd
+export PATH="/usr/local/opt/postgresql@17/bin:$PATH"
+export PATH="/usr/local/opt/ruby/bin:$PATH"
 
 # Path to your oh-my-zsh installation.
 export ZSH=$HOME/.oh-my-zsh
@@ -71,6 +72,7 @@ plugins=(
   zsh-autosuggestions
   vi-mode
   zsh-syntax-highlighting
+  asdf
 )
 zstyle ':bracketed-paste-magic' active-widgets '.self-*'
 
@@ -207,6 +209,8 @@ find_replace_all() {
 
 # uuidgen # generates UUID
 
+alias hub="./app.sh hub start"
+
 alias sz="source ~/.zshrc && echo 'zshrc sourced'"
 alias vz="nvim ~/.zshrc"
 alias vt="nvim ~/.tmux.conf"
@@ -242,7 +246,7 @@ alias gbb="git branch --sort=committerdate | bat"
 alias gbverb="git for-each-ref --sort=committerdate refs/heads/ --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(color:red)%(objectname:short)%(color:reset) - %(contents:subject) - %(authorname) (%(color:green)%(committerdate:relative)%(color:reset))'"
 alias notes="cd $ROOT/notes"
 
-alias dial="mix compile && MIX_ENV=test mix dialyzer"
+alias dial="mix compile && time MIX_ENV=test mix dialyzer"
 #alias dial="mix compile && MIX_ENV=test mix dialyzer --ignore-exit-status --format short | tail -n 2"
 alias da="$ROOT/adi-stack/bin/da"
 alias tac="bat $ROOT/tachyons/css/tachyons-field.css"
@@ -282,12 +286,17 @@ export ERL_AFLAGS="-kernel shell_history enabled"
 export CHUMAK_CURVE_LIB="enacl"
 
 [ -f "/Users/jakew/.ghcup/env" ] && source "/Users/jakew/.ghcup/env" # ghcup-envexport PATH="/usr/local/opt/ruby/bin:$PATH"
-source /usr/local/opt/chruby/share/chruby/chruby.sh
-source /usr/local/opt/chruby/share/chruby/auto.sh
-
-chruby ruby-3.1.3
 
 source "$HOME/.cargo/env"
 
 #source "/Users/jakew/Documents/work/emsdk/emsdk_env.sh"
 #. /usr/local/opt/asdf/libexec/asdf.sh
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+
+# pnpm
+export PNPM_HOME="/Users/jakew/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
